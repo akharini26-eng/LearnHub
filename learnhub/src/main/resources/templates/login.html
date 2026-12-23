@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub | Login</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            background: #f1f5fb;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 230px;
+            min-height: 100vh;
+            background: #0f2347;
+            padding: 35px 20px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .sidebar h2 {
+            font-size: 27px;
+            margin-bottom: 50px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            color: #d5dfef;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #1c4788;
+            color: white;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px;
+        }
+
+        .container {
+            display: flex;
+            width: 900px;
+            max-width: 100%;
+            min-height: 550px;
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(20, 40, 80, 0.12);
+        }
+
+        .left {
+            flex: 1;
+            background: #142d59;
+            color: white;
+            padding: 55px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .left h1 {
+            font-size: 34px;
+            line-height: 1.4;
+            margin-bottom: 18px;
+        }
+
+        .left p {
+            color: #d5dfef;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .right {
+            flex: 1;
+            padding: 55px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right h2 {
+            color: #142d59;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #333;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce2ec;
+            border-radius: 8px;
+            outline: none;
+            font-size: 13px;
+        }
+
+        .input-group input:focus {
+            border-color: #2459a6;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: #1c4788;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            background: #142d59;
+        }
+
+        .register {
+            text-align: center;
+            margin-top: 25px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        .register a {
+            color: #1c4788;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media(max-width: 900px) {
+            .sidebar {
+                width: 190px;
+            }
+        }
+
+        @media(max-width: 700px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+                padding: 18px;
+            }
+
+            .sidebar h2 {
+                margin-bottom: 15px;
+            }
+
+            .sidebar a {
+                display: inline-block;
+                margin: 4px;
+                padding: 10px;
+            }
+
+            .main-content {
+                padding: 20px 10px;
+            }
+
+            .container {
+                flex-direction: column;
+            }
+
+            .left {
+                padding: 30px;
+            }
+
+            .left h1 {
+                font-size: 26px;
+            }
+
+            .right {
+                padding: 35px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <h2>LearnHub.</h2>
+
+    <a th:href="@{/login}" class="active">Home</a>
+
+    <a th:href="@{/about}">About</a>
+
+    <a th:href="@{/contact}">Contact Us</a>
+
+    <a th:href="@{/login}">Login</a>
+
+    <a th:href="@{/register}">Register</a>
+
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+
+    <div class="container">
+
+        <div class="left">
+
+            <div class="logo">LearnHub.</div>
+
+            <h1>Learn Today.<br>Lead Tomorrow.</h1>
+
+            <p>
+                Discover new skills, explore online courses
+                and take your learning journey to the next level.
+                Your future starts here.
+            </p>
+
+        </div>
+
+        <div class="right">
+
+            <h2>Welcome Back!</h2>
+
+            <p class="subtitle">
+                Login to continue your learning journey.
+            </p>
+
+            <p th:if="${param.registered}"
+               style="color: green; text-align: center;">
+                Registration successful! Please login.
+            </p>
+
+            <form th:action="@{/login}" method="post">
+
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email"
+                           name="username"
+                           placeholder="Enter your email"
+                           required>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password"
+                           name="password"
+                           placeholder="Enter your password"
+                           required>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Login
+                </button>
+
+            </form>
+
+            <div class="register">
+                Don't have an account?
+                <a th:href="@{/register}">Create Account</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quiz Review | LearnHub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fc;
+            color: #172554;
+        }
+
+        header {
+            background: #101f46;
+            color: white;
+            padding: 22px 8%;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #64748b;
+        }
+
+        .summary {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+        }
+
+        .summary-item {
+            text-align: center;
+        }
+
+        .summary-item h2 {
+            font-size: 27px;
+            color: #1d4ed8;
+            margin-bottom: 7px;
+        }
+
+        .summary-item p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .question-card {
+            background: white;
+            padding: 27px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            border-left: 5px solid #cbd5e1;
+        }
+
+        .question-card.correct {
+            border-left-color: #16a34a;
+        }
+
+        .question-card.wrong {
+            border-left-color: #dc2626;
+        }
+
+        .question-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .question-top h3 {
+            font-size: 18px;
+        }
+
+        .status {
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .correct-status {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .wrong-status {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .answer-row {
+            padding: 13px 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            background: #f8fafc;
+            color: #475569;
+        }
+
+        .answer-row strong {
+            color: #172554;
+        }
+
+        .correct-answer {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .wrong-answer {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .marks {
+            margin-top: 18px;
+            font-weight: bold;
+            color: #1d4ed8;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 14px 25px;
+            background: #1d4ed8;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background: #153eaa;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    LearnHub
+</header>
+
+<div class="container">
+
+    <div class="heading">
+
+        <h1>Quiz Answer Review</h1>
+
+        <p th:text="${quiz.title}">
+            Python Programming Basics
+        </p>
+
+    </div>
+
+    <div class="summary">
+
+        <div class="summary-item">
+            <h2 th:text="${result.score}">8</h2>
+            <p>Marks Obtained</p>
+        </div>
+
+        <div class="summary-item">
+            <h2 th:text="${result.totalMarks}">10</h2>
+            <p>Total Marks</p>
+        </div>
+
+        <div class="summary-item">
+            <h2 th:text="${#numbers.formatDecimal(result.percentage, 1, 1)} + '%'">
+                80%
+            </h2>
+            <p>Percentage</p>
+        </div>
+
+    </div>
+
+    <div th:each="answer, stat : ${answers}"
+         class="question-card"
+         th:classappend="${answer.correct} ? ' correct' : ' wrong'">
+
+        <div class="question-top">
+
+            <h3>
+                Question <span th:text="${stat.count}">1</span>
+            </h3>
+
+            <span th:if="${answer.correct}"
+                  class="status correct-status">
+                ✓ Correct
+            </span>
+
+            <span th:unless="${answer.correct}"
+                  class="status wrong-status">
+                ✗ Incorrect
+            </span>
+
+        </div>
+
+        <p th:text="${answer.question.questionText}">
+            What is Python?
+        </p>
+
+        <div class="answer-row"
+             th:classappend="${answer.correct} ? ' correct-answer' : ' wrong-answer'">
+
+            <strong>Your Answer:</strong>
+
+            <span th:if="${answer.selectedAnswer == 'Not answered'}">
+                Not answered
+            </span>
+
+            <span th:unless="${answer.selectedAnswer == 'Not answered'}"
+                  th:text="${answer.selectedAnswer + ' - ' +
+                  (answer.selectedAnswer == 'A' ? answer.question.optionA :
+                  answer.selectedAnswer == 'B' ? answer.question.optionB :
+                  answer.selectedAnswer == 'C' ? answer.question.optionC :
+                  answer.question.optionD)}">
+            </span>
+
+        </div>
+
+        <div class="answer-row correct-answer">
+
+            <strong>Correct Answer:</strong>
+
+            <span th:text="${answer.question.correctAnswer + ' - ' +
+                  (answer.question.correctAnswer == 'A' ? answer.question.optionA :
+                  answer.question.correctAnswer == 'B' ? answer.question.optionB :
+                  answer.question.correctAnswer == 'C' ? answer.question.optionC :
+                  answer.question.optionD)}">
+            </span>
+
+        </div>
+
+        <p class="marks"
+           th:text="'Marks Awarded: ' + ${answer.marksAwarded}
+           + ' / ' + ${answer.question.marks}">
+            Marks Awarded: 2 / 2
+        </p>
+
+    </div>
+
+    <a class="back-btn"
+       th:href="@{/quiz-history}">
+        ← Back to Quiz History
+    </a>
+
+</div>
+
+</body>
+</html>

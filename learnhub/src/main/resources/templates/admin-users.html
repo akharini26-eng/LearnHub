@@ -1,0 +1,457 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub | Manage Users</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            padding: 35px;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #142d4e;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #142d4e;
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 7px;
+            margin-bottom: 25px;
+        }
+
+        .table-container {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            overflow-x: auto;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            color: #142d4e;
+            background: #f8fafc;
+            font-size: 14px;
+        }
+
+        td {
+            color: #475569;
+            font-size: 14px;
+        }
+
+        .role {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            background: #dbeafe;
+            color: #1d4ed8;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .active {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .inactive {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .action-btn {
+            border: none;
+            padding: 9px 14px;
+            border-radius: 6px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .deactivate-btn {
+            background: #dc2626;
+        }
+
+        .activate-btn {
+            background: #16a34a;
+        }
+
+        .admin-label {
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .error-message {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 18px;
+        }
+
+        .empty {
+                    text-align: center;
+                    padding: 30px;
+                    color: #64748b;
+                }
+                .search-container {
+            margin-bottom: 18px;
+        }
+
+        .search-container input {
+            width: 100%;
+            max-width: 400px;
+            padding: 13px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .search-container input:focus {
+            border-color: #142d4e;
+        }
+
+        .filter-container {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-container select {
+            padding: 11px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: white;
+            color: #142d4e;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .clear-btn {
+            padding: 10px 18px;
+            background: #142d4e;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        .clear-btn:hover {
+            background: #1e416d;
+        }
+        .user-count {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            margin-top: 22px;
+        }
+
+        .pagination button {
+            padding: 10px 18px;
+            background: #142d4e;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .pagination button:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        #pageInfo {
+            color: #142d4e;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a th:href="@{/dashboard}" class="back-btn">← Dashboard</a>
+
+    <h1>Manage Users</h1>
+    <p class="subtitle">Manage registered students and instructors.</p>
+
+    <div th:if="${param.error}" class="error-message">
+        Admin accounts cannot be deactivated here.
+    </div>
+
+    <div class="search-container">
+        <input type="text"
+            id="userSearch"
+            placeholder="Search by name, email or role...">
+    </div>
+
+    <div class="filter-container">
+
+        <select id="roleFilter">
+            <option value="">All Roles</option>
+            <option value="student">Students</option>
+            <option value="instructor">Instructors</option>
+            <option value="admin">Admins</option>
+        </select>
+
+        <select id="statusFilter">
+            <option value="">All Status</option>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+        </select>
+
+    </div>
+    <button type="button" id="clearFilters" class="clear-btn">
+        Clear Filters
+    </button>
+    <p id="userCount" class="user-count"></p>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Registered Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="user : ${users}">
+
+                    <td th:text="${user.id}"></td>
+
+                    <td th:text="${user.fullName}"></td>
+
+                    <td th:text="${user.email}"></td>
+
+                    <td>
+                        <span class="role" th:text="${user.role}"></span>
+                    </td>
+
+                    <td th:text="${user.createdAt}"></td>
+
+                    <td>
+                        <span th:if="${user.active}"
+                              class="status active">Active</span>
+
+                        <span th:unless="${user.active}"
+                              class="status inactive">Inactive</span>
+                    </td>
+
+                    <td>
+
+                        <form th:action="@{/admin/user/toggle/{id}(id=${user.id})}"
+                            method="post"
+                            style="display:inline;">
+
+                            <button type="submit"
+                                    th:text="${user.active ? 'Deactivate' : 'Activate'}"
+                                    th:class="${user.active ? 'deactivate-btn' : 'activate-btn'}"
+                                    onclick="return confirm('Are you sure you want to change this user status?');">
+                            </button>
+
+                        </form>
+
+                        <span th:if="${user.role == 'ADMIN'}"
+                              class="admin-label">Admin Account</span>
+
+                    </td>
+
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(users)}">
+                    <td colspan="7" class="empty">
+                        No users registered yet.
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+
+    </div>
+    <div class="pagination">
+        <button type="button" id="prevPage">Previous</button>
+        <span id="pageInfo">Page 1</span>
+        <button type="button" id="nextPage">Next</button>
+    </div>
+
+</div>
+
+<script>
+    const userSearch = document.getElementById("userSearch");
+    const roleFilter = document.getElementById("roleFilter");
+    const statusFilter = document.getElementById("statusFilter");
+
+    const prevPage = document.getElementById("prevPage");
+    const nextPage = document.getElementById("nextPage");
+    const pageInfo = document.getElementById("pageInfo");
+
+    const rows = Array.from(document.querySelectorAll("tbody tr"))
+        .filter(row => row.querySelectorAll("td").length >= 7);
+
+    const usersPerPage = 5;
+    let currentPage = 1;
+    let filteredRows = [...rows];
+
+    function filterUsers() {
+
+        const search = userSearch.value.toLowerCase();
+        const role = roleFilter.value;
+        const status = statusFilter.value;
+
+        filteredRows = rows.filter(row => {
+
+            const cells = row.querySelectorAll("td");
+
+            const name = cells[1].innerText.toLowerCase();
+            const email = cells[2].innerText.toLowerCase();
+            const userRole = cells[3].innerText.toLowerCase();
+            const userStatus = cells[5].innerText.toLowerCase();
+
+            const matchesSearch =
+                name.includes(search) ||
+                email.includes(search) ||
+                userRole.includes(search);
+
+            const matchesRole =
+                role === "" || userRole === role;
+
+            const matchesStatus =
+                status === "" || userStatus === status;
+
+            return matchesSearch && matchesRole && matchesStatus;
+        });
+
+        currentPage = 1;
+        displayPage();
+    }
+
+    function displayPage() {
+
+        rows.forEach(row => {
+            row.style.display = "none";
+        });
+
+        const totalUsers = filteredRows.length;
+        const totalPages = Math.ceil(totalUsers / usersPerPage);
+
+        if (totalPages > 0 && currentPage > totalPages) {
+            currentPage = totalPages;
+        }
+
+        const start = (currentPage - 1) * usersPerPage;
+        const end = start + usersPerPage;
+
+        filteredRows.slice(start, end).forEach(row => {
+            row.style.display = "";
+        });
+
+        document.getElementById("userCount").innerText =
+            "Showing " + totalUsers + " users";
+
+        pageInfo.innerText =
+            "Page " + (totalPages === 0 ? 0 : currentPage)
+            + " of " + totalPages;
+
+        prevPage.disabled = currentPage <= 1;
+        nextPage.disabled = currentPage >= totalPages;
+    }
+
+    userSearch.addEventListener("input", filterUsers);
+    roleFilter.addEventListener("change", filterUsers);
+    statusFilter.addEventListener("change", filterUsers);
+
+    document.getElementById("clearFilters").addEventListener("click", function () {
+
+        userSearch.value = "";
+        roleFilter.value = "";
+        statusFilter.value = "";
+
+        filterUsers();
+    });
+
+    prevPage.addEventListener("click", function () {
+        if (currentPage > 1) {
+            currentPage--;
+            displayPage();
+        }
+    });
+
+    nextPage.addEventListener("click", function () {
+        if (currentPage < Math.ceil(filteredRows.length / usersPerPage)) {
+            currentPage++;
+            displayPage();
+        }
+    });
+
+    filterUsers();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Question | LearnHub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fc;
+            color: #172554;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            background: #102448;
+            color: white;
+            padding: 30px 20px;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            margin-bottom: 45px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 14px;
+            margin-bottom: 10px;
+            color: #dbeafe;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover {
+            background: #254675;
+            color: white;
+        }
+
+        .logout {
+            width: 100%;
+            padding: 12px;
+            margin-top: 25px;
+            background: #254675;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 40px;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #64748b;
+        }
+
+        .form-card {
+            max-width: 850px;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dbe2ed;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            background: white;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: #1e40af;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .options-heading {
+            margin: 28px 0 18px;
+            font-size: 19px;
+        }
+
+        .option-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .submit-btn {
+            background: #1e40af;
+            color: white;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background: #102448;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 22px;
+            color: #1e40af;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media(max-width: 750px) {
+            .sidebar {
+                width: 180px;
+            }
+
+            .main {
+                margin-left: 180px;
+                padding: 20px;
+            }
+
+            .option-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">LearnHub</div>
+
+    <a th:href="@{/dashboard}">Dashboard</a>
+    <a th:href="@{/courses}">Manage Courses</a>
+    <a th:href="@{/add-course}">Add New Course</a>
+    <a th:href="@{/profile}">My Profile</a>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" class="logout">Logout</button>
+    </form>
+
+</div>
+
+<div class="main">
+
+    <div class="heading">
+        <h1>Add Quiz Question</h1>
+        <p>
+            Quiz:
+            <strong th:text="${quiz.title}">Python Basics</strong>
+        </p>
+    </div>
+
+    <div class="form-card">
+
+        <form th:action="@{/instructor/quiz/{id}/add-question(id=${quiz.id})}"
+              th:object="${question}"
+              method="post">
+
+            <div class="form-group">
+                <label>Question</label>
+                <textarea th:field="*{questionText}"
+                          placeholder="Enter your question..."
+                          required></textarea>
+            </div>
+
+            <h3 class="options-heading">Answer Options</h3>
+
+            <div class="option-grid">
+
+                <div class="form-group">
+                    <label>Option A</label>
+                    <input type="text"
+                           th:field="*{optionA}"
+                           placeholder="Enter option A"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Option B</label>
+                    <input type="text"
+                           th:field="*{optionB}"
+                           placeholder="Enter option B"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Option C</label>
+                    <input type="text"
+                           th:field="*{optionC}"
+                           placeholder="Enter option C"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Option D</label>
+                    <input type="text"
+                           th:field="*{optionD}"
+                           placeholder="Enter option D"
+                           required>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label>Correct Answer</label>
+
+                <select th:field="*{correctAnswer}" required>
+                    <option value="">Select Correct Answer</option>
+                    <option value="A">Option A</option>
+                    <option value="B">Option B</option>
+                    <option value="C">Option C</option>
+                    <option value="D">Option D</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Marks</label>
+                <input type="number"
+                       th:field="*{marks}"
+                       min="1"
+                       max="100"
+                       value="1"
+                       required>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Save Question
+            </button>
+
+        </form>
+
+        <a class="back-link"
+           th:href="@{/instructor/quiz/{id}/questions(id=${quiz.id})}">
+            ← Back to Manage Questions
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

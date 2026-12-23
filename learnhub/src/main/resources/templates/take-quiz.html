@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Take Quiz | LearnHub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fc;
+            color: #172554;
+        }
+
+        .navbar {
+            background: #102448;
+            color: white;
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .main {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .quiz-header {
+            background: #102448;
+            color: white;
+            padding: 30px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+        }
+
+        .quiz-header h1 {
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        .quiz-header p {
+            color: #dbeafe;
+        }
+
+        .question-card {
+            background: white;
+            padding: 27px;
+            border-radius: 13px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .question-title {
+            font-size: 18px;
+            font-weight: bold;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .option {
+            display: block;
+            padding: 15px;
+            background: #f4f7fc;
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .option:hover {
+            border-color: #1e40af;
+            background: #eff6ff;
+        }
+
+        .option input {
+            margin-right: 10px;
+            accent-color: #1e40af;
+        }
+
+        .submit-btn {
+            background: #1e40af;
+            color: white;
+            padding: 15px 35px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background: #102448;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #1e40af;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media(max-width: 600px) {
+            .main {
+                margin: 20px auto;
+            }
+
+            .quiz-header {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">LearnHub</div>
+    <a th:href="@{/dashboard}">Dashboard</a>
+</div>
+
+<div class="main">
+
+    <div class="quiz-header">
+
+        <h1 th:text="${quiz.title}">
+            Python Programming Basics
+        </h1>
+
+        <p th:text="${quiz.description}">
+            Test your Python programming knowledge.
+        </p>
+
+        <p style="margin-top:15px;">
+            Total Marks:
+            <strong th:text="${quiz.totalMarks}">10</strong>
+        </p>
+
+    </div>
+
+    <form th:action="@{/student/quiz/{id}/submit(id=${quiz.id})}"
+          method="post">
+
+        <div th:each="question, stat : ${questions}"
+             class="question-card">
+
+            <div class="question-title">
+
+                <span th:text="${stat.count}">1</span>.
+                <span th:text="${question.questionText}">
+                    What is Python?
+                </span>
+
+                <small style="color:#1e40af;"
+                       th:text="' (' + ${question.marks} + ' marks)'">
+                    (2 marks)
+                </small>
+
+            </div>
+
+            <label class="option">
+                <input type="radio"
+                       th:name="'answers[' + ${question.id} + ']'"
+                       value="A"
+                       required>
+                A.
+                <span th:text="${question.optionA}">Option A</span>
+            </label>
+
+            <label class="option">
+                <input type="radio"
+                       th:name="'answers[' + ${question.id} + ']'"
+                       value="B">
+                B.
+                <span th:text="${question.optionB}">Option B</span>
+            </label>
+
+            <label class="option">
+                <input type="radio"
+                       th:name="'answers[' + ${question.id} + ']'"
+                       value="C">
+                C.
+                <span th:text="${question.optionC}">Option C</span>
+            </label>
+
+            <label class="option">
+                <input type="radio"
+                       th:name="'answers[' + ${question.id} + ']'"
+                       value="D">
+                D.
+                <span th:text="${question.optionD}">Option D</span>
+            </label>
+
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Submit Quiz
+        </button>
+
+    </form>
+
+    <a class="back-link"
+       th:href="@{/student/course/{id}/quizzes(id=${quiz.course.id})}">
+        ← Back to Quizzes
+    </a>
+
+</div>
+
+</body>
+</html>

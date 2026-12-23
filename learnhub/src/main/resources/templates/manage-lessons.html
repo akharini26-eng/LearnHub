@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Lessons | LearnHub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fc;
+            color: #1e293b;
+        }
+
+        header {
+            background: #102a56;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #102a56;
+            font-size: 30px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-top: 8px;
+        }
+
+        .add-btn {
+            background: #163b70;
+            color: white;
+            padding: 13px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .add-btn:hover {
+            background: #24549a;
+        }
+
+        .course-info {
+            background: #e7efff;
+            padding: 18px;
+            border-radius: 10px;
+            color: #163b70;
+            margin-bottom: 25px;
+        }
+
+        .lesson-card {
+            background: white;
+            padding: 23px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 4px 15px rgba(15,35,75,0.05);
+        }
+
+        .lesson-number {
+            color: #2563eb;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .lesson-card h3 {
+            color: #102a56;
+            margin-bottom: 8px;
+        }
+
+        .lesson-card p {
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        .delete-btn {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .empty {
+            background: white;
+            padding: 45px 20px;
+            text-align: center;
+            border-radius: 12px;
+            color: #64748b;
+        }
+
+        @media(max-width: 600px) {
+            .lesson-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Learn<span>Hub</span></div>
+    <a th:href="@{/courses}">Back to Courses</a>
+</header>
+
+<main class="container">
+
+    <div class="heading">
+        <div>
+            <h1>Manage Lessons</h1>
+            <p class="subtitle">Organize and manage your course content.</p>
+        </div>
+
+        <a class="add-btn"
+           th:href="@{/instructor/course/{id}/add-lesson(id=${course.id})}">
+            + Add New Lesson
+        </a>
+    </div>
+
+    <div class="course-info">
+        <strong>Course:</strong>
+        <span th:text="${course.title}">Python Programming</span>
+    </div>
+
+    <div th:if="${#lists.isEmpty(lessons)}" class="empty">
+        <h2>No Lessons Added Yet</h2>
+        <p style="margin-top:10px;">
+            Start adding lessons to your course.
+        </p>
+    </div>
+
+    <div th:each="lesson : ${lessons}" class="lesson-card">
+
+        <div>
+            <div class="lesson-number">
+                LESSON <span th:text="${lesson.lessonOrder}">1</span>
+            </div>
+
+            <h3 th:text="${lesson.title}">Introduction to Python</h3>
+
+            <p th:text="${lesson.content}">Lesson description</p>
+
+            <p th:if="${lesson.videoUrl != null and !#strings.isEmpty(lesson.videoUrl)}"
+               style="margin-top:10px;">
+                <a th:href="${lesson.videoUrl}" target="_blank">
+                    Watch Video
+                </a>
+            </p>
+        </div>
+
+        <form th:action="@{/instructor/delete-lesson/{id}(id=${lesson.id})}"
+              method="post"
+              onsubmit="return confirm('Are you sure you want to delete this lesson?');">
+
+            <input type="hidden" name="courseId" th:value="${course.id}">
+
+            <button type="submit" class="delete-btn">Delete</button>
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+</html>

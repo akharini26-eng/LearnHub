@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Available Quizzes | LearnHub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fc;
+            color: #172554;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            background: #102448;
+            color: white;
+            padding: 30px 20px;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            margin-bottom: 45px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 14px;
+            margin-bottom: 10px;
+            color: #dbeafe;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover {
+            background: #254675;
+            color: white;
+        }
+
+        .logout {
+            width: 100%;
+            padding: 12px;
+            margin-top: 25px;
+            background: #254675;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 40px;
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #64748b;
+        }
+
+        .quiz-card {
+            background: white;
+            padding: 27px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .quiz-info h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .quiz-info p {
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 14px;
+        }
+
+        .marks {
+            color: #1e40af;
+            font-weight: bold;
+        }
+
+        .start-btn {
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            padding: 13px 22px;
+            border-radius: 8px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .start-btn:hover {
+            background: #102448;
+        }
+
+        .empty {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #1e40af;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media(max-width: 750px) {
+            .sidebar {
+                width: 180px;
+            }
+
+            .main {
+                margin-left: 180px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">LearnHub</div>
+
+    <a th:href="@{/dashboard}">Dashboard</a>
+    <a th:href="@{/courses}">Browse Courses</a>
+    <a th:href="@{/my-courses}">My Learning</a>
+    <a th:href="@{/progress}">My Progress</a>
+    <a th:href="@{/profile}">My Profile</a>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" class="logout">Logout</button>
+    </form>
+
+</div>
+
+<div class="main">
+
+    <div class="heading">
+        <h1>Available Quizzes</h1>
+        <p>Test your knowledge and check your understanding.</p>
+    </div>
+
+    <div th:if="${#lists.isEmpty(quizzes)}" class="empty">
+        <h3>No quizzes available</h3>
+        <p>Your instructor has not published any quizzes yet.</p>
+    </div>
+
+    <div th:each="quiz : ${quizzes}" class="quiz-card">
+
+        <div class="quiz-info">
+
+            <h3 th:text="${quiz.title}">
+                Python Programming Basics
+            </h3>
+
+            <p th:text="${quiz.description}">
+                Quiz description
+            </p>
+
+            <span class="marks">
+                Total Marks:
+                <span th:text="${quiz.totalMarks}">10</span>
+            </span>
+
+        </div>
+
+        <a class="start-btn"
+           th:href="@{/student/quiz/{id}/start(id=${quiz.id})}">
+            Start Quiz →
+        </a>
+
+    </div>
+
+    <a class="back-link"
+       th:href="@{/learn/{id}(id=${courseId})}">
+        ← Back to Learning
+    </a>
+
+</div>
+
+</body>
+</html>

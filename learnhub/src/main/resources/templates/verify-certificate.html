@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Certificate | LearnHub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            min-height: 100vh;
+            color: #1e293b;
+        }
+
+        header {
+            background: #0f172a;
+            color: white;
+            padding: 22px 8%;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 65px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 12px;
+            color: #0f172a;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #1d4ed8;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e40af;
+        }
+
+        .valid {
+            margin-top: 25px;
+            padding: 22px;
+            background: #ecfdf5;
+            border: 1px solid #86efac;
+            border-radius: 10px;
+            color: #166534;
+        }
+
+        .invalid {
+            margin-top: 25px;
+            padding: 18px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 10px;
+            color: #b91c1c;
+        }
+
+        .valid p {
+            margin-top: 12px;
+            line-height: 1.6;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #1d4ed8;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>LearnHub</header>
+
+<div class="container">
+
+    <h1>Certificate Verification</h1>
+
+    <p class="subtitle">
+        Enter your certificate number to verify its authenticity.
+    </p>
+
+    <form th:action="@{/verify-certificate}" method="post">
+
+        <input type="text"
+               name="certificateNumber"
+               placeholder="Enter Certificate ID (e.g. LH-XXXXXXXX)"
+               th:value="${searchedNumber}"
+               required>
+
+        <button type="submit">Verify Certificate</button>
+
+    </form>
+
+    <div class="valid" th:if="${certificate != null}">
+
+        <h2>✓ Certificate Verified</h2>
+
+        <p>
+            <strong>Student Name:</strong>
+            <span th:text="${certificate.student.fullName}"></span>
+        </p>
+
+        <p>
+            <strong>Course:</strong>
+            <span th:text="${certificate.course.title}"></span>
+        </p>
+
+        <p>
+            <strong>Certificate ID:</strong>
+            <span th:text="${certificate.certificateNumber}"></span>
+        </p>
+
+        <p>
+            <strong>Issued Date:</strong>
+            <span th:text="${#temporals.format(certificate.issuedAt, 'dd-MM-yyyy')}"></span>
+        </p>
+
+    </div>
+
+    <div class="invalid" th:if="${notFound}">
+        <h3>✕ Certificate Not Verified</h3>
+        <p>No certificate was found with this number. Please check the ID and try again.</p>
+    </div>
+
+    <a th:href="@{/login}" class="back">Back to Login</a>
+
+</div>
+
+</body>
+</html>

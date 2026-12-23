@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quiz Result | LearnHub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fc;
+            color: #172554;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #101f46;
+            color: white;
+            padding: 22px 8%;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 65px auto;
+            padding: 20px;
+        }
+
+        .result-card {
+            background: white;
+            padding: 45px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.07);
+        }
+
+        .icon {
+            font-size: 55px;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 35px;
+        }
+
+        .score-circle {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            border: 10px solid #dbeafe;
+            margin: 0 auto 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .percentage {
+            font-size: 38px;
+            font-weight: bold;
+            color: #1d4ed8;
+        }
+
+        .score-label {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .details {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .detail-box {
+            background: #f1f5f9;
+            padding: 20px 30px;
+            border-radius: 12px;
+            min-width: 150px;
+        }
+
+        .detail-box h2 {
+            font-size: 25px;
+            color: #1d4ed8;
+            margin-bottom: 6px;
+        }
+
+        .detail-box p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .message {
+            color: #334155;
+            margin: 20px 0 30px;
+            font-size: 16px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #1d4ed8;
+            color: white;
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 9px;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background: #153eaa;
+        }
+
+        @media(max-width: 600px) {
+            .result-card {
+                padding: 28px 18px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    LearnHub
+</header>
+
+<div class="container">
+
+    <div class="result-card">
+
+        <div class="icon">🏆</div>
+
+        <h1>Quiz Completed!</h1>
+
+        <p class="subtitle"
+           th:text="${quiz.title}">
+            Python Programming Basics
+        </p>
+
+        <div class="score-circle">
+
+            <span class="percentage"
+                  th:text="${#numbers.formatDecimal(result.percentage, 1, 1)} + '%'">
+                80%
+            </span>
+
+            <span class="score-label">Your Score</span>
+
+        </div>
+
+        <div class="details">
+
+            <div class="detail-box">
+                <h2 th:text="${result.score}">8</h2>
+                <p>Marks Obtained</p>
+            </div>
+
+            <div class="detail-box">
+                <h2 th:text="${result.totalMarks}">10</h2>
+                <p>Total Marks</p>
+            </div>
+
+        </div>
+
+        <p class="message"
+           th:if="${result.percentage >= 80}">
+            Excellent work! You have demonstrated a strong understanding.
+        </p>
+
+        <p class="message"
+           th:if="${result.percentage >= 50 and result.percentage < 80}">
+            Good effort! Keep practising to improve your score.
+        </p>
+
+        <p class="message"
+           th:if="${result.percentage < 50}">
+            Keep learning! Review the lessons and try again.
+        </p>
+
+        <a class="back-btn"
+           th:href="@{/student/course/{id}/quizzes(id=${quiz.course.id})}">
+            Back to Course Quizzes
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

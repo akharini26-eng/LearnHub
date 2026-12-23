@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LearnHub | Register</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f1f5fb;
+            padding: 30px;
+        }
+
+        .container {
+            width: 950px;
+            display: flex;
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(20,40,80,0.12);
+        }
+
+        .left {
+            flex: 1;
+            background: #142d59;
+            color: white;
+            padding: 55px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .left h1 {
+            font-size: 34px;
+            margin-bottom: 18px;
+        }
+
+        .left p {
+            color: #d5dfef;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .right {
+            flex: 1;
+            padding: 45px;
+        }
+
+        h2 {
+            color: #142d59;
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            margin-bottom: 17px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 7px;
+            color: #333;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dce2ec;
+            border-radius: 8px;
+            outline: none;
+            font-size: 13px;
+            background: white;
+        }
+
+        input:focus, select:focus {
+            border-color: #2459a6;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #1c4788;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #142d59;
+        }
+
+        .login {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #777;
+        }
+
+        .login a {
+            color: #1c4788;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        @media(max-width: 700px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .left {
+                padding: 30px;
+            }
+
+            .right {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="left">
+        <div class="logo">LearnHub.</div>
+
+        <h1>Start Your Learning Journey!</h1>
+
+        <p>
+            Join LearnHub and explore new courses,
+            develop valuable skills and achieve
+            your learning goals.
+        </p>
+    </div>
+
+    <div class="right">
+
+        <h2>Create Account</h2>
+
+        <p class="subtitle">
+            Register to become part of LearnHub.
+        </p>
+
+        <p th:if="${error}" th:text="${error}" style="color:red;"></p>
+
+        <form th:action="@{/register}" method="post">
+
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" name="fullName" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Create password" required>
+            </div>
+
+            <div class="input-group">
+                <label>Confirm Password</label>
+                <input type="password" name="confirmPassword" placeholder="Confirm password" required>
+            </div>
+
+            <div class="input-group">
+                <label>Select Role</label>
+
+                <select name="role" required>
+                    <option value="">Choose your role</option>
+                    <option value="STUDENT">Student</option>
+                    <option value="INSTRUCTOR">Instructor</option>
+                </select>
+            </div>
+
+            <button type="submit">Create Account</button>
+
+        </form>
+
+        <div class="login">
+            Already have an account?
+            <a th:href="@{/login}">Login</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

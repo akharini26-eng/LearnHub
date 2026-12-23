@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LearnHub | Add Course</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f1f5fb;
+        }
+
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            position: fixed;
+            background: #142d59;
+            padding: 30px 20px;
+            color: white;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 700;
+            margin-bottom: 45px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 13px 15px;
+            margin-bottom: 10px;
+            color: #d5dfef;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .sidebar a:hover {
+            background: #244b85;
+            color: white;
+        }
+
+        .main {
+            margin-left: 240px;
+            padding: 40px;
+        }
+
+        .heading h1 {
+            color: #142d59;
+            font-size: 27px;
+        }
+
+        .heading p {
+            color: #777;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .form-card {
+            background: white;
+            max-width: 750px;
+            padding: 35px;
+            margin-top: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+        }
+
+        .input-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 9px;
+            color: #26344d;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce2ec;
+            border-radius: 8px;
+            outline: none;
+            font-size: 13px;
+        }
+
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #2459a6;
+        }
+
+        button {
+            background: #1c4788;
+            color: white;
+            padding: 13px 28px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background: #142d59;
+        }
+
+        @media(max-width: 700px) {
+            .sidebar {
+                width: 180px;
+            }
+
+            .main {
+                margin-left: 180px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">LearnHub.</div>
+
+    <a th:href="@{/dashboard}">Dashboard</a>
+    <a th:href="@{/courses}">All Courses</a>
+    <a th:href="@{/add-course}">Add Course</a>
+    <a th:href="@{/profile}">My Profile</a>
+    <a th:href="@{/logout}">Logout</a>
+
+</div>
+
+<div class="main">
+
+    <div class="heading">
+        <h1>Add New Course</h1>
+        <p>Create and publish a new learning course.</p>
+    </div>
+
+    <div class="form-card">
+
+        <form th:action="@{/add-course}" method="post">
+
+            <div class="input-group">
+                <label>Course Title</label>
+                <input type="text" name="title"
+                       placeholder="Example: Java Programming"
+                       required>
+            </div>
+
+            <div class="input-group">
+                <label>Course Description</label>
+                <textarea name="description"
+                          placeholder="Describe what students will learn..."
+                          required></textarea>
+            </div>
+
+            <div class="input-group">
+                <label>Category</label>
+                <select name="category" required>
+                    <option value="">Select Category</option>
+                    <option value="Programming">Programming</option>
+                    <option value="Web Development">Web Development</option>
+                    <option value="Database">Database</option>
+                    <option value="Design">Design</option>
+                    <option value="Artificial Intelligence">Artificial Intelligence</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Instructor Name</label>
+                <input type="text" name="instructor"
+                       placeholder="Enter instructor name"
+                       required>
+            </div>
+
+            <div class="input-group">
+                <label>Course Duration</label>
+                <input type="text" name="duration"
+                       placeholder="Example: 8 Weeks"
+                       required>
+            </div>
+
+            <button type="submit">Publish Course</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

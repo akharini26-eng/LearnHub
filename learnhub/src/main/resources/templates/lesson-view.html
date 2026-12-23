@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson | LearnHub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fc;
+            color: #1e293b;
+        }
+
+        header {
+            background: #102a56;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .course-name {
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .lesson-card {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(15,35,75,0.06);
+        }
+
+        h1 {
+            color: #102a56;
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .lesson-content {
+            color: #475569;
+            line-height: 1.9;
+            font-size: 16px;
+            white-space: pre-line;
+            margin-bottom: 30px;
+        }
+
+        .video-section {
+            margin-top: 25px;
+        }
+
+        .video-section h2 {
+            color: #102a56;
+            margin-bottom: 15px;
+        }
+
+        .video-btn {
+            display: inline-block;
+            background: #163b70;
+            color: white;
+            padding: 13px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            color: #163b70;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .no-video {
+            color: #64748b;
+        }
+
+        .completion-section {
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .complete-btn {
+            background: #163b70;
+            color: white;
+            padding: 13px 22px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .complete-btn:hover {
+            background: #24549a;
+        }
+
+        .completed-message {
+            background: #dcfce7;
+            color: #166534;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .success-message {
+            color: #15803d;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Learn<span>Hub</span></div>
+
+    <a th:href="@{/my-courses}">My Learning</a>
+</header>
+
+<main class="container">
+
+    <p class="course-name">
+        Course:
+        <strong th:text="${course.title}">Python Programming</strong>
+    </p>
+
+    <div class="lesson-card">
+
+        <h1 th:text="${lesson.title}">
+            Introduction to Python
+        </h1>
+
+        <div class="lesson-content"
+             th:text="${lesson.content}">
+            Lesson content appears here.
+        </div>
+
+        <div class="video-section">
+
+            <h2>Lesson Video</h2>
+
+            <a th:if="${lesson.videoUrl != null and !#strings.isEmpty(lesson.videoUrl)}"
+               th:href="${lesson.videoUrl}"
+               target="_blank"
+               class="video-btn">
+                Watch Lesson Video →
+            </a>
+
+            <p th:if="${lesson.videoUrl == null or #strings.isEmpty(lesson.videoUrl)}"
+               class="no-video">
+                No video available for this lesson.
+            </p>
+
+
+            <div class="completion-section">
+
+                <div th:if="${completed}" class="completed-message">
+                    ✓ You have completed this lesson!
+                </div>
+
+                <form th:unless="${completed}"
+                    th:action="@{/learn/{courseId}/lesson/{lessonId}/complete(courseId=${course.id},lessonId=${lesson.id})}"
+                    method="post">
+
+                    <button type="submit" class="complete-btn">
+                        Mark as Completed
+                    </button>
+
+                </form>
+
+                <p th:if="${message != null}"
+                th:text="${message}"
+                class="success-message">
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+    <a class="back-btn"
+       th:href="@{/learn/{id}(id=${course.id})}">
+        ← Back to Course Lessons
+    </a>
+
+</main>
+
+</body>
+</html>

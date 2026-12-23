@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub | All Courses</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f1f5fb;
+        }
+
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            position: fixed;
+            background: #142d59;
+            padding: 30px 20px;
+            color: white;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 700;
+            margin-bottom: 45px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 13px;
+            color: #d5dfef;
+            text-decoration: none;
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #244b85;
+            color: white;
+        }
+
+        .main {
+            margin-left: 240px;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #142d59;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .add-btn {
+            background: #1c4788;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .courses {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 22px;
+        }
+
+        .course-card {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .category {
+            display: inline-block;
+            background: #e9f0fb;
+            color: #1c4788;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .course-card h2 {
+            color: #142d59;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .details {
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+            color: #555;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .empty {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            color: #777;
+            text-align: center;
+            grid-column: 1 / -1;
+        }
+
+        @media(max-width: 700px) {
+            .sidebar {
+                width: 180px;
+            }
+
+            .main {
+                margin-left: 180px;
+                padding: 20px;
+            }
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .delete-btn:hover {
+            background: #b02a37;
+        }
+
+        .enroll-btn {
+            background: #1e40af;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        .enroll-btn:hover {
+            background: #1e3a8a;
+        }
+
+        .manage-btn {
+            display: inline-block;
+            background: #163b70;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        .manage-btn:hover {
+            background: #24549a;
+        }
+
+        .rating {
+            color: #d97706;
+            font-weight: 600;
+            margin: 15px 0;
+        }
+
+        .review-section {
+            border-top: 1px solid #eee;
+            margin-top: 20px;
+            padding-top: 18px;
+        }
+
+        .review-section h3 {
+            color: #142d59;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .review-card {
+            background: #f1f5fb;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .review-card p {
+            font-size: 13px;
+            color: #555;
+            margin-top: 5px;
+        }
+
+        .review-form {
+            margin-top: 15px;
+        }
+
+        .review-form select,
+        .review-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #d5dfef;
+            border-radius: 7px;
+        }
+
+        .review-btn {
+            background: #142d59;
+            color: white;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div th:if="${message}"
+     th:text="${message}"
+     style="padding:12px; background:#dcfce7; color:#166534;
+            margin:15px 0; border-radius:8px;">
+</div>
+
+<div th:if="${error}"
+     th:text="${error}"
+     style="padding:12px; background:#fee2e2; color:#991b1b;
+            margin:15px 0; border-radius:8px;">
+</div>
+
+<div class="sidebar">
+    <div class="logo">LearnHub.</div>
+
+    <a th:href="@{/dashboard}">Dashboard</a>
+    <a th:href="@{/courses}" class="active">All Courses</a>
+    <a th:href="@{/add-course}">Add Course</a>
+    <a th:href="@{/logout}">Logout</a>
+</div>
+
+<div class="main">
+
+    <div class="top">
+        <div>
+            <h1>Explore Courses</h1>
+            <p class="subtitle">Discover courses and improve your skills.</p>
+        </div>
+
+        <a th:href="@{/add-course}" class="add-btn">+ Add New Course</a>
+    </div>
+
+    <div class="courses">
+
+        <div class="course-card" th:each="course : ${courses}">
+
+            <span class="category"
+                  th:text="${course.category}">Programming</span>
+
+            <h2 th:text="${course.title}">Java Programming</h2>
+
+            <div class="rating">
+                ⭐
+                <span th:text="${#numbers.formatDecimal(averageRatings.get(course.id), 1, 1)}">0.0</span>
+                / 5
+
+                (<span th:text="${reviewCounts.get(course.id)}">0</span> reviews)
+            </div>
+
+            <p class="description"
+               th:text="${course.description}">
+                Course description
+            </p>
+
+            <div class="details">
+                <p>Instructor:
+                    <strong th:text="${course.instructor}">Admin</strong>
+                </p>
+
+                <p>Duration:
+                    <strong th:text="${course.duration}">8 Weeks</strong>
+                </p>
+            </div>
+
+            <a th:if="${role == 'INSTRUCTOR'}"
+            th:href="@{/instructor/course/{id}/lessons(id=${course.id})}"
+            class="manage-btn">
+                Manage Lessons
+            </a>
+
+            <a th:if="${role == 'INSTRUCTOR'}"
+            th:href="@{/instructor/course/{id}/quizzes(id=${course.id})}"
+            class="manage-btn">
+                Manage Quizzes
+            </a>
+
+            <!-- Enroll Now Button -->
+            <div th:if="${role == 'STUDENT'}">
+
+                <form th:action="@{/enroll/{id}(id=${course.id})}" method="post">
+
+                    <button type="submit" class="enroll-btn">
+                        Enroll Now
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="review-section">
+
+                <h3>Student Reviews</h3>
+
+                <div th:each="review : ${reviewsByCourse.get(course.id)}"
+                    class="review-card">
+
+                    <strong th:text="${review.student.fullName}">
+                        Student Name
+                    </strong>
+
+                    <div class="rating">
+                        ⭐ <span th:text="${review.rating}">5</span>/5
+                    </div>
+
+                    <p th:text="${review.comment}">Great course!</p>
+
+                    <small th:text="${#temporals.format(review.createdAt, 'dd MMM yyyy')}">
+                        16 Dec 2026
+                    </small>
+
+                </div>
+
+                <p th:if="${#lists.isEmpty(reviewsByCourse.get(course.id))}">
+                    No reviews yet. Be the first to review!
+                </p>
+
+                <div th:if="${role == 'STUDENT'}" class="review-form">
+
+                    <form th:action="@{/course/{id}/review(id=${course.id})}"
+                        method="post">
+
+                        <label>Rate this course</label>
+
+                        <select name="rating" required>
+                            <option value="">Select rating</option>
+                            <option value="5">⭐⭐⭐⭐⭐ - Excellent</option>
+                            <option value="4">⭐⭐⭐⭐ - Very Good</option>
+                            <option value="3">⭐⭐⭐ - Good</option>
+                            <option value="2">⭐⭐ - Fair</option>
+                            <option value="1">⭐ - Poor</option>
+                        </select>
+
+                        <textarea name="comment"
+                                placeholder="Write your review..."
+                                rows="3"
+                                maxlength="1000"
+                                required></textarea>
+
+                        <button type="submit" class="review-btn">
+                            Submit Review
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <form th:action="@{/delete-course/{id}(id=${course.id})}"
+                method="post"
+                onsubmit="return confirm('Are you sure you want to delete this course?');">
+
+                <button type="submit" class="delete-btn">
+                    Delete Course
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="empty" th:if="${#lists.isEmpty(courses)}">
+            <h3>No courses available yet.</h3>
+            <p>Start by adding your first course!</p>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

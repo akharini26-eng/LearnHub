@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub | Manage Courses</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            padding: 35px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #142d4e;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #142d4e;
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 7px;
+            margin-bottom: 25px;
+        }
+
+        .table-container {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            overflow-x: auto;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            color: #142d4e;
+            background: #f8fafc;
+            font-size: 14px;
+        }
+
+        td {
+            color: #475569;
+            font-size: 14px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+        }
+
+        .status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .published {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .unpublished {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .publish-btn,
+        .unpublish-btn {
+            border: none;
+            padding: 9px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .publish-btn {
+            background: #16a34a;
+            color: white;
+        }
+
+        .unpublish-btn {
+            background: #dc2626;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a th:href="@{/dashboard}" class="back-btn">← Dashboard</a>
+
+    <h1>Manage Courses</h1>
+    <p class="subtitle">View all courses available on LearnHub.</p>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Course Title</th>
+                    <th>Category</th>
+                    <th>Instructor</th>
+                    <th>Duration</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="course : ${courses}">
+                    <td th:text="${course.id}"></td>
+                    <td th:text="${course.title}"></td>
+                    <td th:text="${course.category}"></td>
+                    <td th:text="${course.instructor}"></td>
+                    <td th:text="${course.duration}"></td>
+                    <td>
+                        <span th:if="${course.published}" class="status published">
+                            Published
+                        </span>
+
+                        <span th:unless="${course.published}" class="status unpublished">
+                            Unpublished
+                        </span>
+                    </td>
+
+                    <td>
+                        <form th:action="@{/admin/course/toggle/{id}(id=${course.id})}"
+                            method="post">
+
+                            <button type="submit"
+                                    th:text="${course.published ? 'Unpublish' : 'Publish'}"
+                                    th:class="${course.published ? 'unpublish-btn' : 'publish-btn'}">
+                            </button>
+
+                        </form>
+                    </td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(courses)}">
+                    <td colspan="5" class="empty">No courses available yet.</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

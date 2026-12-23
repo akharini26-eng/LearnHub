@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Learning | LearnHub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fc;
+            color: #1e293b;
+        }
+
+        header {
+            background: #102a56;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #102a56, #24549a);
+            color: white;
+            padding: 35px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #dbeafe;
+            line-height: 1.6;
+        }
+
+        .course-title {
+            color: #102a56;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .content-layout {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 22px;
+        }
+
+        .lesson-panel, .content-panel {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            box-shadow: 0 4px 20px rgba(15,35,75,0.05);
+        }
+
+        .lesson-panel h2, .content-panel h2 {
+            color: #102a56;
+            margin-bottom: 20px;
+        }
+
+        .lesson-item {
+            display: block;
+            padding: 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            margin-bottom: 12px;
+            color: #334155;
+            text-decoration: none;
+        }
+
+        .lesson-item:hover {
+            background: #eff6ff;
+            border-color: #93c5fd;
+        }
+
+        .lesson-item strong {
+            display: block;
+            margin-bottom: 6px;
+            color: #163b70;
+        }
+
+        .lesson-item span {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .empty {
+            color: #64748b;
+            line-height: 1.6;
+            padding: 15px 0;
+        }
+
+        .content-panel p {
+            color: #475569;
+            line-height: 1.8;
+            white-space: pre-line;
+        }
+
+        .video-link {
+            display: inline-block;
+            margin-top: 25px;
+            background: #163b70;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .video-link:hover {
+            background: #24549a;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #163b70;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media(max-width: 750px) {
+            .content-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .quiz-btn {
+            display: inline-block;
+            background: #1e40af;
+            color: white;
+            padding: 13px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 15px 0 20px;
+        }
+
+        .quiz-btn:hover {
+            background: #102448;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Learn<span>Hub</span></div>
+    <a th:href="@{/my-courses}">My Learning</a>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h1>Welcome to Your Learning Space</h1>
+        <p>
+            Continue learning and explore your course materials.
+            Learn at your own pace with LearnHub.
+        </p>
+    </section>
+
+    <h2 class="course-title" th:text="${course.title}">
+        Python Programming
+    </h2>
+
+    <div class="content-layout">
+
+        <section class="lesson-panel">
+            <h2>Course Lessons</h2>
+
+            <div th:if="${#lists.isEmpty(lessons)}" class="empty">
+                No lessons are available yet. Please check again later.
+            </div>
+
+            <a th:href="@{/student/course/{id}/quizzes(id=${course.id})}"
+            class="quiz-btn">
+                Take Course Quizzes →
+            </a>
+
+            <a th:each="lesson : ${lessons}"
+               class="lesson-item"
+               th:href="@{/learn/{courseId}/lesson/{lessonId}
+                    (courseId=${course.id}, lessonId=${lesson.id})}">
+
+                <strong th:text="${lesson.lessonOrder + '. ' + lesson.title}">
+                    1. Introduction to Python
+                </strong>
+
+                <span>View lesson content</span>
+            </a>
+        </section>
+
+        <section class="content-panel">
+            <h2>Start Learning</h2>
+
+            <p>
+                Select a lesson from the course lesson list
+                to view its learning materials.
+            </p>
+        </section>
+
+    </div>
+
+    <a class="back-link" th:href="@{/my-courses}">
+        ← Back to My Courses
+    </a>
+
+</main>
+
+</body>
+</html>

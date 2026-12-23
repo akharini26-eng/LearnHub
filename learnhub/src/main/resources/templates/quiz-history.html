@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quiz History | LearnHub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fc;
+            color: #172554;
+        }
+
+        .sidebar {
+            width: 245px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            background: #101f46;
+            padding: 30px 20px;
+            color: white;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 45px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #dbeafe;
+            text-decoration: none;
+            padding: 14px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #243b70;
+        }
+
+        .main {
+            margin-left: 245px;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .topbar h1 {
+            font-size: 28px;
+        }
+
+        .welcome {
+            color: #64748b;
+        }
+
+        .history-card {
+            background: white;
+            border-radius: 15px;
+            padding: 28px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+        }
+
+        .history-card h2 {
+            margin-bottom: 22px;
+            font-size: 21px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 17px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            color: #64748b;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        td {
+            font-size: 14px;
+        }
+
+        .score {
+            color: #1d4ed8;
+            font-weight: bold;
+        }
+
+        .percentage {
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 45px 15px;
+            color: #64748b;
+        }
+
+        .empty a {
+            display: inline-block;
+            margin-top: 18px;
+            background: #1d4ed8;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        @media(max-width: 850px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .history-card {
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 650px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">LearnHub</div>
+
+    <a th:href="@{/dashboard}">Dashboard</a>
+    <a th:href="@{/courses}">Browse Courses</a>
+    <a th:href="@{/my-courses}">My Learning</a>
+    <a th:href="@{/progress}">My Progress</a>
+    <a th:href="@{/quiz-history}" class="active">Quiz History</a>
+
+    <a th:href="@{/profile}">My Profile</a>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit"
+                style="width:100%; padding:13px; margin-top:15px;
+                       background:#243b70; color:white; border:0;
+                       border-radius:8px; cursor:pointer;">
+            Logout
+        </button>
+    </form>
+
+</div>
+
+<div class="main">
+
+    <div class="topbar">
+
+        <div>
+            <h1>Quiz History</h1>
+            <p class="welcome"
+               th:text="'Welcome, ' + ${studentName}">
+                Welcome, Student
+            </p>
+        </div>
+
+    </div>
+
+    <div class="history-card">
+
+        <h2>Your Previous Attempts</h2>
+
+        <div th:if="${#lists.isEmpty(results)}" class="empty">
+
+            <h3>No quiz attempts yet</h3>
+
+            <p>Complete your first course quiz to see your results here.</p>
+
+            <a th:href="@{/my-courses}">Explore My Learning</a>
+
+        </div>
+
+        <table th:unless="${#lists.isEmpty(results)}">
+
+            <thead>
+                <tr>
+                    <th>Quiz Name</th>
+                    <th>Score</th>
+                    <th>Total Marks</th>
+                    <th>Percentage</th>
+                    <th>Submitted On</th>
+                    <th>Review</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="result : ${results}">
+
+                    <td th:text="${result.quiz.title}">
+                        Python Basics
+                    </td>
+
+                    <td class="score"
+                        th:text="${result.score}">
+                        8
+                    </td>
+
+                    <td th:text="${result.totalMarks}">
+                        10
+                    </td>
+
+                    <td>
+                        <span class="percentage"
+                              th:text="${#numbers.formatDecimal(result.percentage, 1, 1)} + '%'">
+                            80%
+                        </span>
+                    </td>
+
+                    <td th:text="${#temporals.format(result.submittedAt, 'dd MMM yyyy, hh:mm a')}">
+                        15 Dec 2026
+                    </td>
+
+                    <td>
+                        <a th:href="@{/student/quiz/review/{id}(id=${result.id})}"
+                        style="color:#1d4ed8; font-weight:bold; text-decoration:none;">
+                            Review Answers →
+                        </a>
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

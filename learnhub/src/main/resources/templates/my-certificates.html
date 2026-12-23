@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Certificates | LearnHub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fc;
+            color: #172554;
+        }
+
+        .sidebar {
+            width: 245px;
+            height: 100vh;
+            position: fixed;
+            background: #101f46;
+            padding: 30px 20px;
+            color: white;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 45px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #dbeafe;
+            text-decoration: none;
+            padding: 14px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #243b70;
+        }
+
+        .main {
+            margin-left: 245px;
+            padding: 35px;
+        }
+
+        .topbar {
+            margin-bottom: 35px;
+        }
+
+        .topbar h1 {
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .topbar p {
+            color: #64748b;
+        }
+
+        .certificate-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .certificate-card {
+            background: white;
+            border-radius: 15px;
+            padding: 28px;
+            border-top: 5px solid #1d4ed8;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .certificate-icon {
+            font-size: 38px;
+            margin-bottom: 18px;
+        }
+
+        .certificate-card h2 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .certificate-card p {
+            color: #64748b;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .certificate-number {
+            color: #1d4ed8 !important;
+            font-weight: bold;
+        }
+
+        .view-btn {
+            display: inline-block;
+            margin-top: 18px;
+            background: #1d4ed8;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .empty {
+            background: white;
+            padding: 55px 25px;
+            border-radius: 15px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        .empty h2 {
+            color: #172554;
+            margin-bottom: 12px;
+        }
+
+        .empty a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #1d4ed8;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        @media(max-width: 850px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">LearnHub</div>
+
+    <a th:href="@{/dashboard}">Dashboard</a>
+    <a th:href="@{/courses}">Browse Courses</a>
+    <a th:href="@{/my-courses}">My Learning</a>
+    <a th:href="@{/progress}">My Progress</a>
+    <a th:href="@{/quiz-history}">Quiz History</a>
+    <a th:href="@{/my-certificates}" class="active">My Certificates</a>
+    <a th:href="@{/profile}">My Profile</a>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit"
+                style="width:100%; padding:13px; margin-top:15px;
+                background:#243b70; color:white; border:0;
+                border-radius:8px; cursor:pointer;">
+            Logout
+        </button>
+    </form>
+
+</div>
+
+<div class="main">
+
+    <div class="topbar">
+        <h1>My Certificates</h1>
+
+        <p th:text="'Welcome, ' + ${studentName}">
+            Welcome, Student
+        </p>
+    </div>
+
+    <div th:if="${#lists.isEmpty(certificates)}"
+         class="empty">
+
+        <h2>No Certificates Yet</h2>
+
+        <p>Complete all lessons in a course to earn your certificate.</p>
+
+        <a th:href="@{/my-courses}">Continue Learning</a>
+
+    </div>
+
+    <div class="certificate-grid"
+         th:unless="${#lists.isEmpty(certificates)}">
+
+        <div class="certificate-card"
+             th:each="certificate : ${certificates}">
+
+            <div class="certificate-icon">🏆</div>
+
+            <h2 th:text="${certificate.course.title}">
+                Python Programming
+            </h2>
+
+            <p>Successfully completed course</p>
+
+            <p class="certificate-number"
+               th:text="'Certificate ID: ' + ${certificate.certificateNumber}">
+                Certificate ID
+            </p>
+
+            <p th:text="'Issued: ' +
+                ${#temporals.format(certificate.issuedAt, 'dd MMM yyyy')}">
+                Issued date
+            </p>
+
+            <a class="view-btn"
+               th:href="@{/certificate/{id}(id=${certificate.id})}">
+                View Certificate →
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub | Contact Messages</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            padding: 35px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #142d4e;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        .message-card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .message-card h3 {
+            color: #142d4e;
+            margin-bottom: 12px;
+        }
+
+        .message-card p {
+            color: #475569;
+            margin: 9px 0;
+            line-height: 1.6;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 25px;
+            padding: 11px 18px;
+            background: #142d4e;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a th:href="@{/dashboard}" class="back-btn">← Dashboard</a>
+
+    <h1>Contact Messages</h1>
+    <p class="subtitle">Messages submitted through the LearnHub Contact Us page.</p>
+
+    <div th:if="${#lists.isEmpty(messages)}" class="empty">
+        No contact messages received yet.
+    </div>
+
+    <div th:each="msg : ${messages}" class="message-card">
+
+        <h3 th:text="${msg.subject}">Subject</h3>
+
+        <p><strong>Name:</strong>
+            <span th:text="${msg.name}"></span>
+        </p>
+
+        <p><strong>Email:</strong>
+            <span th:text="${msg.email}"></span>
+        </p>
+
+        <p><strong>Message:</strong>
+            <span th:text="${msg.message}"></span>
+        </p>
+
+        <p><strong>Submitted:</strong>
+            <span th:text="${msg.submittedAt}"></span>
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

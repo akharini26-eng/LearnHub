@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub | Admin Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 255px;
+            background: #142d4e;
+            color: white;
+            padding: 30px 20px;
+            position: fixed;
+            height: 100vh;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 700;
+            margin-bottom: 45px;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        .menu a {
+            display: block;
+            color: #dbeafe;
+            text-decoration: none;
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #24466f;
+            color: white;
+        }
+
+        .main {
+            margin-left: 255px;
+            padding: 35px;
+            width: calc(100% - 255px);
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            gap: 15px;
+        }
+
+        .topbar h1 {
+            color: #142d4e;
+            font-size: 27px;
+        }
+
+        .welcome {
+            color: #64748b;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .admin-tag {
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 9px 17px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .section-title {
+            color: #142d4e;
+            font-size: 19px;
+            margin-bottom: 20px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+        }
+
+        .card p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .card h2 {
+            color: #142d4e;
+            font-size: 30px;
+            margin-top: 12px;
+        }
+
+        .quick-actions {
+            margin-top: 35px;
+        }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .action {
+            background: white;
+            padding: 23px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #142d4e;
+            font-weight: 600;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+            transition: 0.3s;
+        }
+
+        .action:hover {
+            transform: translateY(-3px);
+            background: #eaf2fc;
+        }
+
+        .action small {
+            display: block;
+            color: #64748b;
+            font-weight: 400;
+            margin-top: 8px;
+        }
+
+        .logout-form {
+            margin-top: 35px;
+        }
+
+        .logout-btn {
+            width: 100%;
+            border: none;
+            padding: 13px;
+            border-radius: 8px;
+            background: #24466f;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        @media(max-width: 750px) {
+            .sidebar {
+                width: 190px;
+            }
+
+            .main {
+                margin-left: 190px;
+                width: calc(100% - 190px);
+                padding: 20px;
+            }
+
+            .cards, .action-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 500px) {
+            body {
+                display: block;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="logo">Learn<span>Hub.</span></div>
+
+    <nav class="menu">
+        <a href="#" class="active">Dashboard</a>
+        <a th:href="@{/admin/users}">Manage Users</a>
+        <a th:href="@{/admin/courses}">Manage Courses</a>
+        <a th:href="@{/admin/contact-messages}">Contact Messages</a>
+        <a th:href="@{/admin/analytics}">
+            <span>Analytics & Reports</span>
+        </a>
+    </nav>
+
+    <form th:action="@{/logout}" method="post" class="logout-form">
+        <button type="submit" class="logout-btn">Logout</button>
+    </form>
+
+</aside>
+
+<main class="main">
+
+    <div class="topbar">
+        <div>
+            <h1>Admin Dashboard</h1>
+            <p class="welcome">
+                Welcome back, <span th:text="${fullName}">Admin</span>!
+                Manage your LearnHub platform.
+            </p>
+        </div>
+
+        <span class="admin-tag">ADMIN</span>
+    </div>
+
+    <h2 class="section-title">Platform Overview</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <p>Total Students</p>
+            <h2><span th:text="${totalStudents}">0</span></h2>
+        </div>
+
+        <div class="card">
+            <p>Total Instructors</p>
+            <h2><span th:text="${totalStudents}">0</span></h2>
+        </div>
+
+        <div class="card">
+            <p>Total Courses</p>
+            <h2><span th:text="${totalStudents}">0</span></h2>
+        </div>
+
+        <div class="card">
+            <p>Contact Messages</p>
+            <h2><span th:text="${totalStudents}">0</span></h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Active Users</h3>
+            <p th:text="${activeUsers}">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Inactive Users</h3>
+            <p th:text="${inactiveUsers}">0</p>
+        </div>
+
+    </div>
+
+    <section class="quick-actions">
+
+        <h2 class="section-title">Quick Management</h2>
+
+        <div class="action-grid">
+
+            <a th:href="@{/admin/users}" class="action">
+                Manage Users
+                <small>View students and instructors</small>
+            </a>
+
+            <a th:href="@{/admin/courses}" class="action">
+                Manage Courses
+                <small>Monitor all platform courses</small>
+            </a>
+
+            <a th:href="@{/admin/contact-messages}" class="action">
+                Contact Messages
+                <small>Read messages from users</small>
+            </a>
+
+            <a th:href="@{/verify-certificate}" class="action">
+                Certificate Verification
+                <small>Verify issued certificates</small>
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

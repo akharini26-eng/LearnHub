@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Questions | LearnHub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fc;
+            color: #172554;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            background: #102448;
+            color: white;
+            padding: 30px 20px;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            margin-bottom: 45px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 14px;
+            margin-bottom: 10px;
+            color: #dbeafe;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover {
+            background: #254675;
+            color: white;
+        }
+
+        .logout {
+            width: 100%;
+            padding: 12px;
+            margin-top: 25px;
+            background: #254675;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 40px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #64748b;
+        }
+
+        .add-btn {
+            background: #1e40af;
+            color: white;
+            padding: 13px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .add-btn:hover {
+            background: #102448;
+        }
+
+        .message {
+            background: #dcfce7;
+            color: #166534;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .question-card {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .question-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .question-title {
+            font-size: 18px;
+            font-weight: bold;
+            line-height: 1.5;
+        }
+
+        .marks {
+            color: #1e40af;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .option {
+            background: #f4f7fc;
+            padding: 13px;
+            border-radius: 8px;
+            color: #475569;
+        }
+
+        .correct {
+            background: #dcfce7;
+            color: #166534;
+            font-weight: bold;
+        }
+
+        .delete-btn {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 11px 17px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .delete-btn:hover {
+            background: #fecaca;
+        }
+
+        .empty {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #1e40af;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media(max-width: 750px) {
+            .sidebar {
+                width: 180px;
+            }
+
+            .main {
+                margin-left: 180px;
+                padding: 20px;
+            }
+
+            .options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">LearnHub</div>
+
+    <a th:href="@{/dashboard}">Dashboard</a>
+    <a th:href="@{/courses}">Manage Courses</a>
+    <a th:href="@{/add-course}">Add New Course</a>
+    <a th:href="@{/profile}">My Profile</a>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" class="logout">Logout</button>
+    </form>
+
+</div>
+
+<div class="main">
+
+    <div class="header">
+
+        <div>
+            <h1>Manage Questions</h1>
+            <p>
+                Quiz:
+                <strong th:text="${quiz.title}">Python Basics</strong>
+            </p>
+        </div>
+
+        <a class="add-btn"
+           th:href="@{/instructor/quiz/{id}/add-question(id=${quiz.id})}">
+            + Add Question
+        </a>
+
+    </div>
+
+    <div th:if="${message}" class="message"
+         th:text="${message}"></div>
+
+    <div th:if="${#lists.isEmpty(questions)}" class="empty">
+        <h3>No questions added yet</h3>
+        <p>Start adding multiple-choice questions to this quiz.</p>
+    </div>
+
+    <div th:each="question, stat : ${questions}"
+         class="question-card">
+
+        <div class="question-top">
+
+            <div class="question-title">
+                <span th:text="${stat.count}">1</span>.
+                <span th:text="${question.questionText}">
+                    What is Python?
+                </span>
+            </div>
+
+            <span class="marks">
+                <span th:text="${question.marks}">1</span> Marks
+            </span>
+
+        </div>
+
+        <div class="options">
+
+            <div class="option"
+                 th:classappend="${question.correctAnswer == 'A'} ? ' correct' : ''">
+                A. <span th:text="${question.optionA}">Option A</span>
+            </div>
+
+            <div class="option"
+                 th:classappend="${question.correctAnswer == 'B'} ? ' correct' : ''">
+                B. <span th:text="${question.optionB}">Option B</span>
+            </div>
+
+            <div class="option"
+                 th:classappend="${question.correctAnswer == 'C'} ? ' correct' : ''">
+                C. <span th:text="${question.optionC}">Option C</span>
+            </div>
+
+            <div class="option"
+                 th:classappend="${question.correctAnswer == 'D'} ? ' correct' : ''">
+                D. <span th:text="${question.optionD}">Option D</span>
+            </div>
+
+        </div>
+
+        <form th:action="@{/instructor/delete-question/{id}(id=${question.id})}"
+              method="post"
+              onsubmit="return confirm('Delete this question?');">
+
+            <input type="hidden"
+                   name="quizId"
+                   th:value="${quiz.id}">
+
+            <button type="submit" class="delete-btn">
+                Delete Question
+            </button>
+
+        </form>
+
+    </div>
+
+    <a class="back-link"
+       th:href="@{/instructor/course/{id}/quizzes(id=${quiz.course.id})}">
+        ← Back to Manage Quizzes
+    </a>
+
+</div>
+
+</body>
+</html>

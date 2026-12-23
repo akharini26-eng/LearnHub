@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub | Notifications</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f1f5fb;
+            color: #142b55;
+        }
+
+        .sidebar {
+            position: fixed;
+            width: 240px;
+            height: 100vh;
+            background: #142b55;
+            padding: 30px 20px;
+            color: white;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 35px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 13px 15px;
+            margin-bottom: 10px;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #294574;
+        }
+
+        .main {
+            margin-left: 240px;
+            padding: 40px;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #64748b;
+        }
+
+        .summary {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .summary span {
+            color: #2563eb;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .notification-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        .notification-card.unread {
+            border-left: 5px solid #2563eb;
+        }
+
+        .notification-card h3 {
+            font-size: 16px;
+            margin-bottom: 7px;
+        }
+
+        .notification-card p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .mark-btn {
+            border: none;
+            background: #142b55;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 7px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .empty {
+            background: white;
+            padding: 50px;
+            border-radius: 12px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        @media(max-width: 768px) {
+            .sidebar {
+                position: static;
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .notification-card {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>LearnHub</h2>
+
+    <a th:href="@{/dashboard}">Dashboard</a>
+    <a th:href="@{/courses}">Courses</a>
+    <a th:href="@{/notifications}" class="active">Notifications</a>
+    <a th:href="@{/profile}">My Profile</a>
+
+    <form th:action="@{/logout}" method="post">
+        <button class="mark-btn" type="submit">Logout</button>
+    </form>
+</div>
+
+<div class="main">
+
+    <div class="header">
+        <h1>Notifications</h1>
+        <p>Stay updated with your LearnHub activities.</p>
+    </div>
+
+    <div class="summary">
+        <h3>Unread Notifications</h3>
+        <span th:text="${unreadCount}"
+            style="display:inline-block;
+                    background:#142b55;
+                    color:white;
+                    padding:8px 16px;
+                    border-radius:20px;
+                    font-size:20px;
+                    font-weight:600;">
+            0
+        </span>
+    </div>
+
+    <div th:if="${#lists.isEmpty(notifications)}" class="empty">
+        <h2>No Notifications Yet</h2>
+        <p>You're all caught up!</p>
+    </div>
+
+    <div th:each="notification : ${notifications}"
+         class="notification-card"
+         th:classappend="${!notification.read} ? ' unread' : ''">
+
+        <div>
+            <h3 th:text="${notification.message}">Notification message</h3>
+            <p th:text="${#temporals.format(notification.createdAt, 'dd-MM-yyyy HH:mm')}">
+                Date
+            </p>
+            <p th:text="${notification.read ? 'Read' : 'Unread'}">Status</p>
+        </div>
+
+        <form th:if="${!notification.read}"
+              th:action="@{/notifications/read/{id}(id=${notification.id})}"
+              method="post">
+
+            <button type="submit" class="mark-btn">
+                Mark as Read
+            </button>
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

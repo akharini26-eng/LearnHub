@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub | Admin Analytics</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            display: flex;
+            background: #f3f6fb;
+            color: #142d4e;
+        }
+
+        .sidebar {
+            width: 250px;
+            min-height: 100vh;
+            background: #10243e;
+            color: white;
+            padding: 30px 20px;
+            position: fixed;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: #d7e1ef;
+            padding: 13px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #24466e;
+            color: white;
+        }
+
+        .main {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            padding: 35px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #718096;
+            margin-bottom: 30px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+        }
+
+        .card p {
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .card h2 {
+            font-size: 30px;
+            color: #142d4e;
+        }
+
+        .section {
+            margin-top: 30px;
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+        }
+
+        .section h3 {
+            margin-bottom: 20px;
+        }
+
+        .report-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .report-row:last-child {
+            border-bottom: none;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            background: #142d4e;
+            color: white;
+            text-decoration: none;
+            padding: 11px 20px;
+            border-radius: 8px;
+        }
+
+        @media(max-width: 900px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .sidebar {
+                width: 180px;
+            }
+
+            .main {
+                margin-left: 180px;
+                width: calc(100% - 180px);
+                padding: 20px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">LearnHub.</div>
+
+    <a th:href="@{/dashboard}">Dashboard</a>
+    <a th:href="@{/admin/users}">Manage Users</a>
+    <a th:href="@{/admin/courses}">Manage Courses</a>
+    <a th:href="@{/admin/contact-messages}">Contact Messages</a>
+    <a th:href="@{/admin/analytics}" class="active">Analytics & Reports</a>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit"
+                style="width:100%;padding:13px;background:#24466e;color:white;border:0;border-radius:8px;margin-top:20px;cursor:pointer;">
+            Logout
+        </button>
+    </form>
+</aside>
+
+<main class="main">
+
+    <div class="header">
+        <h1>Analytics & Reports</h1>
+        <p>Monitor your LearnHub platform performance.</p>
+    </div>
+
+    <div class="stats">
+
+        <div class="card">
+            <p>Total Students</p>
+            <h2 th:text="${totalStudents}">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Total Instructors</p>
+            <h2 th:text="${totalInstructors}">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Total Courses</p>
+            <h2 th:text="${totalCourses}">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Total Enrollments</p>
+            <h2 th:text="${totalEnrollments}">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Active Users</p>
+            <h2 th:text="${activeUsers}">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Inactive Users</p>
+            <h2 th:text="${inactiveUsers}">0</h2>
+        </div>
+
+    </div>
+
+    <div class="section">
+        <h3>Platform Overview</h3>
+
+        <div class="report-row">
+            <span>Registered Students</span>
+            <strong th:text="${totalStudents}">0</strong>
+        </div>
+
+        <div class="report-row">
+            <span>Registered Instructors</span>
+            <strong th:text="${totalInstructors}">0</strong>
+        </div>
+
+        <div class="report-row">
+            <span>Available Courses</span>
+            <strong th:text="${totalCourses}">0</strong>
+        </div>
+
+        <div class="report-row">
+            <span>Course Enrollments</span>
+            <strong th:text="${totalEnrollments}">0</strong>
+        </div>
+    </div>
+
+    <a th:href="@{/dashboard}" class="back-btn">
+        Back to Dashboard
+    </a>
+
+</main>
+
+</body>
+</html>
